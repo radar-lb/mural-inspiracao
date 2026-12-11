@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mural de inspiração · Radar da Marcinha</title>
+<style>
+:root{--bg:#f6f1ea;--ink:#2b2420;--mut:#7d7067;--line:#e2d8cc;--card:#fffdf9;--acc:#8c2f39;--chip:#efe6da}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(246,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 24px 10px}
+.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font:italic 400 28px/1.1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:13px}
+.sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.pri:hover{background:var(--acc);border-color:var(--acc)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chip{padding:4px 11px;font-size:13px;background:var(--chip);border-color:transparent}
+.chip.on{background:var(--ink);color:#fff}
+.chip small{opacity:.6;margin-left:4px}
+.lbl{font-size:12px;color:var(--mut);margin-right:4px;text-transform:uppercase;letter-spacing:.6px}
+main{padding:20px 24px 60px}
+.grid{column-width:330px;column-gap:18px}
+.pin{break-inside:avoid;margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pinh{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13px}
+.pinh b{font:italic 600 15px Georgia,serif}
+.bd{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.bd.v{background:#2b2420;color:#fff}.bd.n{background:var(--acc);color:#fff}
+.lk{margin-left:auto;color:var(--mut);font-size:12px}
+.pin blockquote.instagram-media{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0!important;width:100%!important;max-width:100%!important}
+.pin iframe{display:block;width:100%!important;max-width:100%!important;min-width:0!important;border:0!important;border-radius:0!important;margin:0!important}
+.ph{display:block;height:420px;background:linear-gradient(110deg,#efe6da 30%,#f7f0e6 50%,#efe6da 70%);background-size:200% 100%;animation:sh 1.4s infinite;color:var(--mut);text-align:center;padding-top:190px;text-decoration:none;font-size:13px}
+@keyframes sh{to{background-position:-200% 0}}
+.more{display:block;margin:10px auto 0}
+.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.live .pin iframe{height:560px}
+.note{color:var(--mut);font-size:13px;margin:0 0 16px}
+footer{color:var(--mut);font-size:12px;padding:0 24px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Mural de inspiração</h1>
+    <span class="sub">Marcas mais citadas nos links da Marcinha e do time · posts recentes coletados em 11/12/2026</span>
+    <span class="sp"></span>
+    <span class="tabs"><button data-tab="dest" class="on">Destaques</button> <button data-tab="live">Perfis ao vivo</button></span>
+    <button class="pri" id="shuffle">✨ Novos destaques</button>
+  </div>
+  <div class="row" id="fmt"><span class="lbl">Formato</span></div>
+  <div class="row" id="brands"><span class="lbl">Marcas</span></div>
+</header>
+<main>
+  <section id="dest">
+    <p class="note" id="info"></p>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more">Mostrar mais</button>
+  </section>
+  <section id="live" hidden>
+    <p class="note">Aqui cada marca aparece pelo perfil oficial do Instagram, sempre com os posts mais novos, mesmo que esta página não seja atualizada. Clique num post para abrir.</p>
+    <div class="live" id="livegrid"></div>
+  </section>
+</main>
+<footer>Os posts tocam aqui pelo player oficial do Instagram (reel toca no clique; carrossel passa com as setas). Nada é baixado. “Citações” = quantas vezes a marca apareceu nos links do WhatsApp.</footer>
+<script>
+const DATA=[{"u":"maisonvalentino","n":"Valentino","f":18561815,"cit":8,"p":[["Dgzr11ICLI_","S",1796990620,924],["DgxiT_fCETP","S",1796918515,2268],["Dgu7qr9iBNR","S",1796831145,2766],["DguLvp9iCAo","S",1796806020,3744],["DgsH62fCOlv","S",1796736906,5905],["DgfSHQkiDWA","S",1796306042,3900]]},{"u":"dior","n":"Dior","f":46611690,"cit":7,"p":[["DgzWHZFCCfl","S",1796979229,10609],["Dgxv1AZCCrk","S",1796925601,7992],["Dgxdj6OiOTc","S",1796916024,11304],["DgxF_bpiPXW","S",1796903667,11566],["DgwWmkwuwkE","V",1796878806,20148],["Dgvft45iJZe","S",1796850002,17352]]},{"u":"prada","n":"Prada","f":33565660,"cit":6,"p":[["DgyKW3RkUpx","S",1796983141,70229],["Dgw6BYUkZEg","S",1796975941,17849],["DgxUbGMBsCy","V",1796911205,156584],["DgvQgS7F6ND","S",1796896744,11288],["DgvBZaQl8Ei","S",1796889542,105910],["DgvHHdll2xj","S",1796846402,29499]]},{"u":"loewe","n":"Loewe","f":6885946,"cit":5,"p":[["DgxUUBfiHoD","S",1796911175,3672],["DgsKy2UiERb","S",1796738413,3780],["Dgh4lRaCLkq","S",1796393320,17918],["DgfStYWiMSP","S",1796306355,1814],["Dgct6B2iE0P","S",1796219951,4600],["DgaJI0IiMbA","S",1796133564,4623]]},{"u":"gucci","n":"Gucci","f":50421094,"cit":4,"p":[["DguvpOzBBnS","V",1796824804,19843],["DgsK0slgm84","S",1796738402,6547],["DgpmA0VArGr","S",1796652003,7673],["DgfXpRYqWGA","I",1796479202,8291],["Dgh3mgBgmOj","S",1796392802,20374],["DgfngImArtl","S",1796317202,10527]]},{"u":"balenciaga","n":"Balenciaga","f":14939647,"cit":4,"p":[["Dgw_1d9iNv5","S",1796900401,13562],["Dgr2NLuywzZ","V",1796727605,12129],["DgpR7VvCDom","S",1796641489,128797],["DgKlpvBivue","S",1795611601,16141],["DgIA4VFijxm","S",1795525202,5989],["DgFcEsuCqBU","S",1795438802,6459]]},{"u":"jacquemus","n":"Jacquemus","f":6805983,"cit":4,"p":[["DgxzMetRPgc","I",1796927369,0],["DgvLreMxS1b","I",1796839545,11116],["DgsK8PVoIxZ","I",1796738496,31603],["Dgp7ghqhraP","I",1796663336,15442],["DgnYaTDhfPg","I",1796577783,5845],["DgkpZ5WoeYY","I",1796486031,3233]]},{"u":"bottegaveneta","n":"Bottega Veneta","f":2491047,"cit":4,"p":[["DgzduXwiHhH","S",1796983219,421],["DgxiG4HiMWb","S",1796918408,1335],["DgxNlN2iN-u","S",1796907602,781],["Dgw4-Eeo0xb","I",1796896845,2710],["DgSVr09ofw6","I",1795871712,8417],["DgSGMD2IX6u","V",1795863621,1502]]},{"u":"aquazzura","n":"Aquazzura","f":2237840,"cit":4,"p":[["DgvEMC6JHuL","S",1796835613,9729],["DgsfamttRZZ","V",1796749235,9837],["Dgp6lkKhB3c","I",1796662808,9962],["DgnBMDml53G","I",1796565605,2574],["DgkOqljs6Xf","S",1796472007,0],["DgiMNhgHDaE","I",1796403613,3731]]},{"u":"louisvuitton","n":"Louis Vuitton","f":54942781,"cit":3,"p":[["Dgyhs1lDULG","S",1796951749,16060],["Dgwsm01E9qs","S",1796890358,11960],["Dgv_syctWQ2","V",1796866989,29768],["DguizmLTrc2","V",1796818230,21521],["DguRVgvDTuW","S",1796808951,18329],["DgsZZgmteOr","V",1796746111,6765]]},{"u":"dolcegabbana","n":"Dolce&Gabbana","f":29803797,"cit":3,"p":[["DgxYgyEmp_9","S",1796932801,2887],["DgxbQZCCV88","S",1796922001,2083],["DgxUiPlCAAX","S",1796911298,3717],["DguydAEEq4A","S",1796846401,4729],["Dguw_RLDNr6","S",1796835600,4076],["DguiUtWET2u","S",1796824801,7819]]},{"u":"hermes","n":"Hermès","f":15686111,"cit":3,"p":[["DgzhKycgGlN","S",1796985002,3357],["DgusPHPhvPl","V",1796823004,6796],["DgpEhGqAzBx","V",1796634726,4637],["Dge4ftoBC-k","V",1796292604,6286],["DgcTxS1AN0V","S",1796206202,10907],["DgZtxEmBACD","V",1796119204,6230]]},{"u":"manoloblahnik","n":"Manolo Blahnik","f":4853922,"cit":3,"p":[["DgtlNfNiN7A","I",1796828401,2236],["DgnmD9GFEL2","I",1796647201,2462],["Dgh-eYjpChZ","V",1796396437,3079],["DgbBUgYzQxH","V",1796223603,2115],["DgVkgZytqD0","V",1796050802,3102],["DgQZw3-gLlN","I",1795878001,7570]]},{"u":"fendi","n":"Fendi","f":20606752,"cit":2,"p":[["DgxNg_QmkyO","I",1796907612,2766],["DgpIPnejfAv","S",1796636401,6269],["DgpHuU5DeXg","S",1796636101,3599],["DgpHYVuDVj_","S",1796635960,4909],["DgoBGMZIu2U","I",1796635503,1938],["DgpGBHkjYAy","S",1796635202,4592]]},{"u":"burberry","n":"Burberry","f":19836776,"cit":2,"p":[["DgzpLiWDN8G","S",1796989261,2809],["DgxUgucj9vg","S",1796918537,8024],["DgxAsc0D8JK","S",1796901301,3124],["Dgu5IC1j366","S",1796830202,2816],["DguTy8GjwSw","S",1796811301,2801],["Dgrs-p4giNH","V",1796723946,104952]]},{"u":"ysl","n":"Saint Laurent","f":13921088,"cit":2,"p":[["DgxUcnwiASo","S",1796911255,11453],["Dguvp33jHAj","S",1796824851,37585],["DgpRY6uhZNV","V",1796641252,20400],["Dgh3xWykU0w","S",1796392907,13428],["Dgc_YW7k6wL","S",1796229122,33507],["DgP85hyk7oI","I",1795791613,12451]]},{"u":"chloe","n":"Chloé","f":11219193,"cit":2,"p":[["Dgw0thGg3Ju","I",1796894654,2029],["DguWKUgIlWq","I",1796811523,2914],["Dgr7nVYIe_J","I",1796730734,2134],["DgpGwWixWmS","I",1796635680,2229],["Dgex2_9xLIU","I",1796289195,1884],["DgZsMSZgd4x","I",1796118529,2593]]},{"u":"ferragamo","n":"Ferragamo","f":7583806,"cit":2,"p":[["DgvFsbVEQ4C","S",1796836402,2776],["Dgp6ouXjKG4","S",1796662803,1606],["DgnVzjzCLEN","S",1796576406,984],["DgkxC66hbx4","V",1796490005,510],["DgiMOy6ggNu","S",1796403603,16644],["DgfuTodke7Z","S",1796320804,1491]]},{"u":"arezzo","n":"Arezzo","f":6251499,"cit":2,"p":[["Dgzyq8REWWw","S",1796994201,159],["DgxN9HMkZRy","S",1796907842,446],["DgxNhj_xmJD","V",1796907736,195],["Dgv4AB3Dmwm","S",1796862777,281],["DgvtaOrmF2D","S",1796857200,132],["Dguoytxh2vg","V",1796821205,1136]]},{"u":"anthropologie","n":"Anthropologie","f":4953899,"cit":2,"p":[["DgyDjcMiXxE","V",1796936229,417],["Dgu-79pmAGo","S",1796832859,710],["Dgs7aqGCS0A","V",1796764045,404],["DgsYekTib1v","V",1796745740,4679],["Dgp1ilcC4DI","V",1796660309,313],["DgnYVA5EVVE","S",1796577736,1189]]},{"u":"maxmara","n":"Max Mara","f":4478598,"cit":2,"p":[["DgzrbqtjcjF","I",1796990421,1402],["DgxGotpj7fE","I",1796904018,4231],["Dguh1zBF-KO","I",1796817616,2079],["Dgr9FkxHAhg","S",1796731229,2231],["DgpYQcsl01c","I",1796644820,2315],["DgmzdJ_jI7c","I",1796558415,1902]]},{"u":"cultgaia","n":"Cult Gaia","f":2350473,"cit":2,"p":[["DgxxeLWBfM5","V",1796926552,5092],["DgvbZTImA5K","S",1796847780,1412],["DgsYge3vzg_","V",1796745672,10127],["DgqeSweNf9M","V",1796681607,19501],["DgnfvlDvYKI","V",1796581676,8131],["Dgk3xoXs3ye","V",1796493584,14223]]},{"u":"rogervivier","n":"Roger Vivier","f":1623923,"cit":2,"p":[["DgxShYqjcUc","S",1796910236,657],["DgxGOqKjd1Q","S",1796903791,372],["Dgw5ee5jZMd","S",1796897105,1176],["DgkVqQ9Df-t","S",1796475674,349],["DgfGILPNGYM","V",1796300059,508],["DgZ8NhpDYLu","S",1796126787,864]]},{"u":"chanelofficial","n":"Chanel","f":58968071,"cit":1,"p":[["DgzzyHOEs_h","S",1796994784,879],["DgzXM7dOc2u","V",1796979911,2648],["DgsmTKLpEOG","I",1796752836,10800],["DgsK3RXh8YN","I",1796738452,18135],["DgrvU2pKQSR","I",1796724016,7189],["DgqBlkoEfR3","S",1796666477,17882]]},{"u":"miumiu","n":"Miu Miu","f":12683210,"cit":1,"p":[["DgpuLWpl2Wa","I",1796734801,7511],["DgnXlnIDonI","S",1796648401,2654],["DglXZ6LoAIS","I",1796562001,2219],["DgiTe1LEfGn","I",1796475602,18549],["DggveMuG936","S",1796403602,13560],["DgfpbpsDc13","S",1796389201,27611]]},{"u":"swarovski","n":"Swarovski","f":9325745,"cit":1,"p":[["DgyFeq0F-HE","S",1796936953,31828],["DgvFDbsF5I_","S",1796836066,11746],["DguEHGHNoDR","V",1796802049,5382],["DgsB0hANDAW","I",1796733720,4697],["DgptjNqCIol","S",1796655972,5958],["DgmsnHoFyt4","S",1796554802,24315]]},{"u":"loropiana","n":"Loro Piana","f":3538479,"cit":1,"p":[["Dgzkjz6DN2N","I",1796986815,1025],["Dgxo926j1zt","I",1796922016,1678],["DgxUX0dSvVR","V",1796911253,3448],["DgvELT7D6BB","S",1796835615,1798],["DguvkhlD8OA","I",1796824820,1789],["DgsfZADD4yh","I",1796749227,3105]]},{"u":"marni","n":"Marni","f":2155570,"cit":1,"p":[["DgzduExjjpH","V",1796983238,172],["Dgw46K5iWAr","S",1796896808,269],["DguUIkUFNSP","V",1796810445,1359],["DgrvUb6AcbU","S",1796724008,609],["DgpKhOuFKa-","I",1796637606,820],["DgmlwXMjJmI","I",1796551222,480]]},{"u":"jw_anderson","n":"JW Anderson","f":1877652,"cit":1,"p":[["DgxUGCaDW45","S",1796911061,5899],["DgsFWTEjQfQ","S",1796735558,2484],["Dgp3EU7DTei","S",1796660961,757],["DgpTruhDfW4","S",1796642410,3436],["DgmspbJiPil","S",1796554802,3446],["DgkHzB-iGMv","S",1796468404,2924]]},{"u":"sergiorossi","n":"Sergio Rossi","f":1109621,"cit":1,"p":[["Dgzz0g0l8gX","I",1796994804,12],["DgurHKumbOp","I",1796822466,515],["DgpfIbnDZVu","I",1796648413,287],["DghwvfxipLY","I",1796389212,462],["DgcnJbgjAw0","I",1796216407,937],["DgXdkH0iKIn","I",1796043613,221]]},{"u":"alexandrebirman","n":"Alexandre Birman","f":524097,"cit":1,"p":[["DgyDLRshLmv","V",1796936129,20],["DgvVl3Ahx2L","V",1796844855,249],["DgsGRubiDBo","S",1796736001,85],["DgqW4uoiA4I","S",1796677644,324],["DgpkfVrhHPf","V",1796651289,119],["DgngsmQlUtR","S",1796582101,808]]},{"u":"reserva","n":"Reserva","f":1700332,"cit":0,"p":[["DgyEQ_kkRjd","S",1796936316,161],["Dgs-Xh_t5aQ","V",1796765457,152],["DgqWnuYDftX","S",1796677504,456],["DgikWoeEkcH","S",1796416269,625],["DgdeEkeNwWU","V",1796245206,948],["Dga8YZts218","I",1796160475,238]]},{"u":"luizabarcelos","n":"Luiza Barcelos","f":1544893,"cit":0,"p":[["DgzsE8gBQHO","S",1796990744,39],["DgyEcIWMMQM","S",1796936408,841],["DgxLaxwhZF_","V",1796906943,580],["DgvcXx4s4fV","S",1796848292,947],["Dgu1wn2xjv9","V",1796828200,309],["Dgr5nMgpaBr","S",1796729404,893]]},{"u":"theattico","n":"The Attico","f":1049343,"cit":0,"p":[["DgxX1BSiM6U","S",1796913002,0],["DgiIPQLiLCL","S",1796653801,0],["DgfneNSEZkA","S",1796317240,0],["DgP3d6mkZwY","S",1795788756,0],["DgNbkeJEfJQ","S",1795707021,0],["DgKpmM-iOXm","S",1795613711,0]]},{"u":"levelshoes","n":"Level Shoes","f":770040,"cit":0,"p":[["DgzweMbCNLp","S",1796993048,0],["DgxiwqmCMPn","S",1796918750,0],["Dgu2hoksPDm","V",1796828512,0],["DgrkNuiCCkW","S",1796718186,0],["DgpytWHiEM7","S",1796658676,0],["DgnBP-fss1K","V",1796565662,0]]},{"u":"schutz","n":"Schutz","f":575079,"cit":0,"p":[["DgxzAHqm6TW","S",1796927265,0],["DgveA_oG3hD","S",1796849153,0],["Dgsrq4EG6QM","S",1796755649,0],["DgqQpNkm73A","S",1796674371,0],["DgncrDJGxKU","S",1796580014,0],["Dgk_MvOm01J","S",1796497452,0]]},{"u":"rinascente","n":"Rinascente","f":317030,"cit":0,"p":[["Dgzl6R7inD_","V",1796987805,0],["Dgzae0SjT0M","S",1796981518,0],["Dgw1kLoQYCo","V",1796895068,0],["DgvEG3vBGPI","S",1796835570,0],["DguRrMvRLKf","V",1796809172,0],["DgsfZA-BfEf","S",1796749211,0]]}];
+const NOW=1796995800;
+const TYPE={S:'Carrossel',V:'Reel',I:'Foto'};
+let fmt='all', sel=new Set(), shown=0, list=[], seed=Math.random();
+const PAGE=18;
+function rnd(s){let x=Math.sin(s*9301+seed*49297)*233280;return x-Math.floor(x)}
+const posts=[];
+DATA.forEach(b=>{const mx=Math.max(1,...b.p.map(p=>p[3]));b.p.forEach((p,i)=>posts.push({b,sc:p[0],t:p[1],ts:p[2],lk:p[3],nl:p[3]/mx,id:posts.length}))});
+function build(){
+  let ps=posts.filter(p=>(fmt=='all'||p.t==fmt)&&(sel.size?sel.has(p.b.u):p.b.u!='luizabarcelos'));
+  ps.forEach(p=>{const age=(NOW-p.ts)/86400;p.sc2=.45*p.nl+.25*Math.max(0,1-age/14)+.30*rnd(p.id+1)+(p.b.cit?.04*Math.min(p.b.cit,8)/8:0)});
+  ps.sort((a,b)=>b.sc2-a.sc2);
+  // variedade: no máximo 1 post por marca a cada rodada
+  const out=[],seen=new Map();
+  for(let r=0;out.length<ps.length;r++){ps.forEach(p=>{if(out.includes(p))return;const c=seen.get(p.b.u)||0;if(c<=r){out.push(p);seen.set(p.b.u,c+1)}});if(r>10)break}
+  list=out; shown=0; document.getElementById('grid').innerHTML=''; more();
+  const nb=new Set(list.map(p=>p.b.u)).size;
+  document.getElementById('info').textContent=`${list.length} posts de ${nb} marcas. A ordem mistura curtidas, novidade e um toque de sorte: cada clique em “Novos destaques” (ou cada vez que abrir a página) traz outra seleção.`;
+}
+function card(p){
+  const d=document.createElement('div');d.className='pin';
+  const age=(NOW-p.ts)/86400;
+  const dt=new Date(p.ts*1000).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+  d.innerHTML=`<div class="pinh"><b>${p.b.n}</b><span class="bd ${p.t=='V'?'v':''}">${p.t=='V'?'▶ ':''}${TYPE[p.t]}</span>${age<=3?'<span class="bd n">Novo</span>':''}<span class="lk">${p.lk?p.lk.toLocaleString('pt-BR')+' ♥ · ':''}${dt}</span></div>
+  <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/${p.sc}/?utm_source=ig_embed" data-instgrm-version="14"><a class="ph" href="https://www.instagram.com/p/${p.sc}/" target="_blank" rel="noopener">carregando post…</a></blockquote>`;
+  return d;
+}
+function more(){
+  const g=document.getElementById('grid');
+  list.slice(shown,shown+PAGE).forEach(p=>g.appendChild(card(p)));
+  shown+=PAGE; document.getElementById('more').hidden=shown>=list.length;
+  procEmb();
+}
+function procEmb(){if(window.instgrm)window.instgrm.Embeds.process();else setTimeout(procEmb,400)}
+// filtros
+const F=document.getElementById('fmt');
+[['all','Todos'],['S','Carrossel'],['V','Reel'],['I','Foto']].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k=='all'?' on':'');b.textContent=l;b.onclick=()=>{fmt=k;[...F.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x==b));build()};F.appendChild(b)});
+const BR=document.getElementById('brands');
+DATA.forEach(b=>{const x=document.createElement('button');x.className='chip';x.innerHTML=b.n+(b.cit?`<small>${b.cit}</small>`:'');x.title=b.cit?`Citada ${b.cit}x nos links`:'Na lista de monitoramento';x.onclick=()=>{sel.has(b.u)?sel.delete(b.u):sel.add(b.u);x.classList.toggle('on');build();liveBuild()};BR.appendChild(x)});
+document.getElementById('more').onclick=more;
+document.getElementById('shuffle').onclick=()=>{seed=Math.random();build();window.scrollTo({top:0,behavior:'smooth'})};
+// abas
+let liveDone=false;
+function liveBuild(){if(!liveDone&&document.getElementById('live').hidden)return;liveDone=true;const g=document.getElementById('livegrid');g.innerHTML='';
+  DATA.filter(b=>sel.size?sel.has(b.u):true).forEach(b=>{const d=document.createElement('div');d.className='pin';d.innerHTML=`<div class="pinh"><b>${b.n}</b><span class="bd">@${b.u}</span><span class="lk">${(b.f/1e6).toFixed(1).replace('.',',')} mi seg.</span></div><iframe loading="lazy" src="https://www.instagram.com/${b.u}/embed/" scrolling="no"></iframe>`;g.appendChild(d)})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));document.getElementById('dest').hidden=b.dataset.tab!='dest';document.getElementById('live').hidden=b.dataset.tab!='live';document.getElementById('shuffle').hidden=b.dataset.tab!='dest';document.getElementById('fmt').hidden=b.dataset.tab!='dest';if(b.dataset.tab=='live')liveBuild()});
+build();
+</script>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
