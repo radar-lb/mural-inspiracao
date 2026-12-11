@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" style="color-scheme:light only">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mural de inspiração · Radar da Marcinha</title>
 <style>
@@ -40,7 +41,8 @@ main{padding:20px 24px 60px}
 .live .pin iframe{height:560px}
 .note{color:var(--mut);font-size:13px;margin:0 0 16px}
 footer{color:var(--mut);font-size:12px;padding:0 24px 30px}
-@media (max-width:700px){header{position:static;padding:12px 14px 8px}h1{font-size:24px}.sub{display:block;font-size:12px}.row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.row .chip,.lbl{flex:0 0 auto}main{padding:14px 10px 40px}.grid{column-width:auto;column-count:1}.live{grid-template-columns:1fr}.tabs{display:flex;gap:6px}}
+@media (max-width:700px){header{position:static;padding:10px 12px 8px}.top{gap:8px;align-items:center}h1{font-size:21px;flex:1 0 100%}.sub{display:none}.sp{display:none}.top button{padding:6px 11px;font-size:13px}#ftog{display:inline-block}header:not(.open) .row{display:none}.row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-top:8px}.row .chip,.lbl{flex:0 0 auto}main{padding:12px 10px 40px}.grid{column-width:auto;column-count:1}.live{grid-template-columns:1fr}.note{font-size:12px}}
+#ftog{display:none}
 </style>
 </head>
 <body>
@@ -50,6 +52,7 @@ footer{color:var(--mut);font-size:12px;padding:0 24px 30px}
     <span class="sub">Marcas mais citadas nos links da Marcinha e do time · posts recentes coletados em 11/12/2026</span>
     <span class="sp"></span>
     <span class="tabs"><button data-tab="dest" class="on">Destaques</button> <button data-tab="live">Perfis ao vivo</button></span>
+    <button id="ftog">Filtros ▾</button>
     <button class="pri" id="shuffle">✨ Novos destaques</button>
   </div>
   <div class="row" id="fmt"><span class="lbl">Formato</span></div>
@@ -108,6 +111,7 @@ const F=document.getElementById('fmt');
 const BR=document.getElementById('brands');
 DATA.forEach(b=>{const x=document.createElement('button');x.className='chip';x.innerHTML=b.n+(b.cit?`<small>${b.cit}</small>`:'');x.title=b.cit?`Citada ${b.cit}x nos links`:'Na lista de monitoramento';x.onclick=()=>{sel.has(b.u)?sel.delete(b.u):sel.add(b.u);x.classList.toggle('on');build();liveBuild()};BR.appendChild(x)});
 document.getElementById('more').onclick=more;
+document.getElementById('ftog').onclick=()=>{const h=document.querySelector('header');h.classList.toggle('open');document.getElementById('ftog').textContent=h.classList.contains('open')?'Filtros ▴':'Filtros ▾'};
 document.getElementById('shuffle').onclick=()=>{seed=Math.random();build();window.scrollTo({top:0,behavior:'smooth'})};
 // abas
 let liveDone=false;
